@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+</head>
+<body>
+    <input type="text" id="testo"><br><br>
+    <input type="number" id="spostamento"><br><br>
+    <button onclick="cifra()">Cifra</button>
+    <p id="risultato"></p>
+
+    <script>
+        function cifra() {
+            let t1 = document.getElementById("testo").value.toUpperCase();
+            let s1 = parseInt(document.getElementById("spostamento").value);
+            let alfabeto = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+            let testoCifrato = "";
+
+            for (let i = 0; i < t1.length; i++) {
+                let carattere = t1[i];
+                let posizione = -1;
+
+                for (let j = 0; j < alfabeto.length; j++) {
+                    if (alfabeto[j] === carattere) {
+                        posizione = j;
+                    }
+                }
+
+                if (posizione !== -1) {
+                    let nuovaPosizione = posizione + s1;
+                    if (nuovaPosizione >= 26) {
+                        nuovaPosizione = nuovaPosizione - 26;
+                    }
+                    testoCifrato = testoCifrato + alfabeto[nuovaPosizione];
+                } else {
+                    testoCifrato = testoCifrato + carattere;
+                }
+            }
+
+            document.getElementById("risultato").innerHTML = "Risultato: " + testoCifrato;
+        }
+    </script>
+</body>
+</html>
